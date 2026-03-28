@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Malicious URL Detector</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            margin-top: 100px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input {
+            padding: 12px;
+            width: 300px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🔍 Malicious URL Detector</h1>
+
+    <form action="/predict" method="post">
+        <input type="text" name="url" placeholder="Enter website URL" required>
+        <br><br>
+        <button type="submit">Check</button>
+    </form>
+
+    {% if result %}
+        <h2>{{ result }}</h2>
+        <p><b>URL:</b> {{ url }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
